@@ -1,0 +1,85 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2962FF', 'secondaryColor': '#00C853', 'tertiaryColor': '#FF6D00'}}}%%
+
+flowchart TB
+    subgraph boundary["Inmo Data Pipeline"]
+        subgraph ingest_tier["Ingestion Tier"]
+            CTRL["Master Controller<br/>work partitioning<br/>+ worker dispatch"]
+            INPUT[("URL list<br/>(input CSV)")]
+        end
+
+        subgraph worker_tier["Worker Tier (N parallel)"]
+            W1["Worker #1<br/>own browser context"]
+            W2["Worker #2<br/>own browser context"]
+            WN["Worker #N<br/>own browser context"]
+        end
+
+        subgraph detect_tier["Anti-bot Mitigation"]
+            DETECT["Multi-signal Detector<br/>DOM + regex + script inspection"]
+            RESOLVER["CAPTCHA Resolver Client<br/>polling + adaptive timeout"]
+        end
+
+        subgraph transform_tier["Transformation"]
+            PARSER["Field Parser<br/>structured extraction"]
+            NORMALIZER["Normalizer<br/>canonical format<br/>+ regex validation"]
+            ENRICHER["LLM Enricher<br/>(optional · feature flag)"]
+        end
+
+        subgraph output_tier["Output"]
+            PARTIAL[("Partial CSV<br/>per worker")]
+            MERGER["Offline Merger<br/>+ dedup by public ID"]
+            FINAL[("Final CSV<br/>normalized dataset")]
+        end
+    end
+
+    subgraph external["External"]
+        PORTAL["Public Portal"]
+        CAPTCHA["CAPTCHA API"]
+        PROXY["Residential Proxy"]
+        LLM["LLM API"]
+    end
+
+    INPUT --> CTRL
+    CTRL --> W1
+    CTRL --> W2
+    CTRL --> WN
+
+    W1 -->|via proxy| PROXY
+    PROXY --> PORTAL
+    PORTAL -->|response| W1
+    W2 -->|via proxy| PROXY
+    WN -->|via proxy| PROXY
+
+    W1 --> DETECT
+    DETECT -->|blocked| RESOLVER
+    RESOLVER -->|submit + poll| CAPTCHA
+    CAPTCHA -->|solution| RESOLVER
+    RESOLVER -->|inject cookies| W1
+
+    DETECT -->|clear| PARSER
+    PARSER --> NORMALIZER
+    NORMALIZER --> ENRICHER
+    ENRICHER -.->|optional API call| LLM
+    LLM -.->|enriched fields| ENRICHER
+
+    ENRICHER --> PARTIAL
+    PARTIAL --> MERGER
+    MERGER --> FINAL
+
+    classDef ingest fill:#FF6D00,stroke:#FF9100,color:white
+    classDef worker fill:#7C4DFF,stroke:#651FFF,color:white
+    classDef detect fill:#D32F2F,stroke:#B71C1C,color:white
+    classDef transform fill:#2962FF,stroke:#1E88E5,color:white
+    classDef output fill:#388E3C,stroke:#1B5E20,color:white
+    classDef external fill:#757575,stroke:#9E9E9E,color:white
+
+    class CTRL,INPUT ingest
+    class W1,W2,WN worker
+    class DETECT,RESOLVER detect
+    class PARSER,NORMALIZER,ENRICHER transform
+    class PARTIAL,MERGER,FINAL output
+    class PORTAL,CAPTCHA,PROXY,LLM external
+
+%% Notes
+%% Pipeline ETL 6 capas con responsabilidades estrictamente separadas.
+%% Work partitioning (cada worker su propio output) elimina race conditions sin locks.
+%% Anti-bot mitigation delegada a API comercial legitima de terceros (separacion responsabilidades).

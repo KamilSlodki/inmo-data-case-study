@@ -1,0 +1,35 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2962FF', 'secondaryColor': '#00C853', 'tertiaryColor': '#757575'}}}%%
+
+flowchart TB
+    subgraph ext["External Systems"]
+        PORTAL["Public Real-Estate Portal<br/>(national scope)<br/>HTML public listings"]
+        CAPTCHA_API["Third-party CAPTCHA<br/>resolution API<br/>(commercial service)"]
+        PROXY["Residential proxy service<br/>(geo-targeted IP rotation)"]
+        LLM_API["LLM API<br/>(semantic enrichment, optional)"]
+    end
+
+    subgraph actors["Actors"]
+        CLIENT["Client analyst<br/>(market research B2B)"]
+        OPERATOR["Pipeline operator<br/>(scheduled runs · audit)"]
+    end
+
+    INMO["Inmo Data Pipeline<br/>(ETL anonymized · case-study)"]
+
+    OPERATOR -->|"trigger run · review logs"| INMO
+    CLIENT -->|"consume normalized CSVs<br/>+ analytics layer"| INMO
+
+    INMO -->|"public listing fetch<br/>respectful pacing"| PORTAL
+    INMO -->|"submit CAPTCHA task<br/>polling with timeout"| CAPTCHA_API
+    INMO -->|"residential IP rotation<br/>geo-coverage"| PROXY
+    INMO -->|"semantic enrichment<br/>(optional · feature flag)"| LLM_API
+
+    classDef system fill:#2962FF,stroke:#1E88E5,color:white
+    classDef external fill:#00C853,stroke:#00E676,color:white
+    classDef actor fill:#757575,stroke:#9E9E9E,color:white
+    class INMO system
+    class PORTAL,CAPTCHA_API,PROXY,LLM_API external
+    class CLIENT,OPERATOR actor
+
+%% Notes
+%% Case-study anonimizado. Cliente real, portal target y nombres comerciales de
+%% servicios externos NO se identifican (PR-1 del Publishing Protocol).

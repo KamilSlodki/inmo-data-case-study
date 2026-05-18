@@ -1,0 +1,18 @@
+All Rights Reserved.
+
+Copyright (c) 2026 SatData Solutions.
+
+This repository is an anonymized case-study documenting a data pipeline pattern applied to a delivered and closed B2B project. The content (README, diagrams, anonymized descriptions, documentation) is provided for informational and portfolio purposes only.
+
+No part of the original project's source code, client data, target portal identity, specific selectors, cookies, anti-bot circumvention details, or proprietary client information is included in this repository.
+
+The materials may not be reproduced, distributed, or used to derive scraping systems against any specific portal without independent legal validation in the relevant jurisdiction.
+
+This repository does not constitute:
+- Legal advice on data extraction or web scraping.
+- A guide to anti-bot bypass or rate-limiting evasion.
+- A service offering for scraping projects.
+
+The technical patterns described (anti-bot detection multi-signal, robust polling, normalization disciplines, work partitioning) are documented for educational and portfolio purposes and require independent technical, legal, and ethical review before application.
+
+For inquiries: solutions.satdata@gmail.com
