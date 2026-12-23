@@ -391,7 +391,7 @@ Protocolo de documentación detallado (arc42 + C4 + ADR + runbooks + postmortems
 **SatData Solutions** — Valencia, España
 
 - Email: solutions.satdata@gmail.com
-- LinkedIn: [Kamil Slodki](https://www.linkedin.com/in/kamilslodki/)
+- LinkedIn: [Kamil Slodki](https://www.linkedin.com/in/kamil-adrian-slodki/)
 - Portfolio: [satdata-portfolio](https://github.com/KamilSlodki/satdata-portfolio)
 
 > Conversaciones técnicas sobre data pipelines, anti-bot mitigation legítima, escalado I/O-bound y normalización heterogénea bajo NDA. No se aceptan encargos de scraping abusivo, bypass de mecanismos de seguridad ni extracción de datos privados.
